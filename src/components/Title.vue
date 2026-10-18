@@ -1,25 +1,18 @@
 <template>
-  <h1>{{ text }}</h1>
+  <div class="page-header">
+    <h1 class="page-title">{{ text }}</h1>
+    <p v-if="subtitle" class="page-subtitle">{{ subtitle }}</p>
+  </div>
 </template>
 <script setup>
-import { defineProps } from "vue";
-const props = defineProps({
+defineProps({
   text: {
     type: String,
     required: true,
   },
+  subtitle: {
+    type: String,
+    default: "",
+  },
 });
 </script>
-<style scoped>
-h1 {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 2rem;
-  background: linear-gradient(to right, #6c63ff, #00bcd4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-</style>

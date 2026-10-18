@@ -1,110 +1,125 @@
 <template>
-  <b-navbar toggleable="lg" class="custom-navbar">
-    <div class="d-flex justify-content-between w-100 align-items-center">
-      <b-navbar-brand @click="router.push('/')" class="brand-text"
-        >✨ Generate Data ✨</b-navbar-brand
-      >
-      <b-collapse id="nav-collapse" is-nav>
-        <b-navbar-nav class="mx-auto nav-center">
-          <router-link
-            v-for="route in listRoute"
-            :key="route.path"
-            :to="route.path"
-            class="nav-link-animated"
-            :class="{ 'nav-active': $route.path === route.path }"
-          >
-            {{ route.name }}
-          </router-link>
-        </b-navbar-nav>
-      </b-collapse>
+  <header class="app-header">
+    <div class="container header-inner">
+      <router-link to="/" class="brand">
+        <span class="brand-logo"><i class="bi bi-boxes"></i></span>
+        Generate Data
+      </router-link>
+      <nav class="tabs">
+        <router-link
+          v-for="route in listRoute"
+          :key="route.path"
+          :to="route.path"
+          class="tab"
+          exact-active-class="tab-active"
+        >
+          <i :class="route.icon"></i>
+          {{ route.name }}
+        </router-link>
+      </nav>
     </div>
-  </b-navbar>
+  </header>
 </template>
 
 <script setup>
-import { useRouter } from "vue-router";
-
-const router = useRouter();
-const routes = router.getRoutes().filter((r) => r.name);
 const listRoute = [
   {
-    name: "Generate JSON",
-    path: "/",
-  },
-  {
     name: "Generate Text",
-    path: "/generate-text",
+    path: "/",
+    icon: "bi bi-fonts",
   },
   {
-    name: "Generate Voice",
-    path: "/generate-voice",
+    name: "Generate Image",
+    path: "/generate-image",
+    icon: "bi bi-image",
   },
-  {
-    name: "Get Key",
-    path: "/get-key",
-  },
-  // {
-  //   name: "Generate Qr",
-  //   path: "/generate-qr",
-  // },
 ];
 </script>
 
 <style scoped>
-.custom-navbar {
+.app-header {
   position: sticky;
-  z-index: 1000;
   top: 0;
-  background: linear-gradient(90deg, #6f42c1, #0dcaf0);
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
 }
 
-.brand-text {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: white;
-}
-.brand-text:hover {
-  color: #ffc107;
-  cursor: pointer;
-}
-
-.nav-center {
+.header-inner {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  flex-wrap: wrap;
 }
 
-.nav-link-animated {
-  position: relative;
-  font-weight: 500;
-  color: white;
-  margin: 0 12px;
-  transition: color 0.3s ease;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--text);
   text-decoration: none;
 }
 
-.nav-link-animated::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background-color: #ffc107;
-  transition: width 0.3s ease;
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
 }
 
-.nav-link-animated:hover {
-  color: #ffc107;
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
 }
 
-.nav-link-animated:hover::after {
-  width: 100%;
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
-.nav-active {
-  color: #ffc107 !important;
+.tab:hover {
+  color: var(--text);
+}
+
+.tab-active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+}
+
+@media (max-width: 575px) {
+  .header-inner {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .tabs {
+    width: 100%;
+  }
+  .tab {
+    flex: 1;
+    justify-content: center;
+  }
 }
 </style>

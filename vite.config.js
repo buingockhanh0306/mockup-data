@@ -4,7 +4,6 @@ import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 import Components from "unplugin-vue-components/vite";
 import { BootstrapVueNextResolver } from "bootstrap-vue-next";
-import { viteStaticCopy } from "vite-plugin-static-copy";
 
 export default defineConfig({
   plugins: [
@@ -12,14 +11,6 @@ export default defineConfig({
     vueDevTools(),
     Components({
       resolvers: [BootstrapVueNextResolver()],
-    }),
-    viteStaticCopy({
-      targets: [
-        {
-          src: "node_modules/ace-builds/src-noconflict/*",
-          dest: "ace",
-        },
-      ],
     }),
   ],
   resolve: {
