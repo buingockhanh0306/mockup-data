@@ -1,12 +1,16 @@
-name: Deploy Vue to VPS
+name: Deploy Vue to Cloudflare Pages
 
 on:
   push:
     branches: ["master"]
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
 
     steps:
       - name: Checkout source
@@ -25,23 +29,9 @@ jobs:
       - name: Build Vue app
         run: npm run build
 
-      # Deploy lên VPS qua SSH
-      - name: Deploy to VPS
-        uses: appleboy/scp-action@v0.1.7
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          source: "dist/*"
-          target: "/var/www/mockdata.khanhbn.com"
-          strip_components: 1
-
-      # Restart nginx (optional)
-      - name: Restart Nginx
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            sudo systemctl restart nginx
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=khanhbn-mockdata --branch=master
